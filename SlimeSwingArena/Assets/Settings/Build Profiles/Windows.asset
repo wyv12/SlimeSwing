@@ -25,7 +25,8 @@ MonoBehaviour:
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:
-    m_Settings: []
+    m_Settings:
+    - line: '|   activeInputHandler: 2'
   requiredComponents: []
   references:
     version: 2
