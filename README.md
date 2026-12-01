@@ -1,19 +1,17 @@
-# Slime Swing
+# Slime Siege
 
-One five-room, side-view Unity platform combat game. The slime cannot jump and swings between marked tendril dots to cross each arena.
+A native Unity 2D platform combat game. The slime cannot jump; cross five rooms by swinging from marked tendril dots and destroy turrets with fast grapple rams.
 
-Open **SlimeSwingArena/** in Unity Hub with Unity **6000.6.0f1**, then press Play in the default scene.
+Open **SlimeSiegeUnity/** in Unity Hub with Unity **6000.6.0f1**, then press Play in the default scene.
 
 ## Controls
 
-- **A / D** or **Left / Right** — move and pump your swing
-- **Hold Space** — swing to the nearest marked dot
-- **Aim at a marked dot and hold Left Mouse** — swing to that dot
-- **Release Space or Left Mouse** — detach
+- **A / D** or **Left / Right** — move and pump the swing
+- **Hold Space** — swing to the nearest marked dot; release to detach
+- **Aim and hold Left Mouse** — swing to a marked dot; release to detach
+- **Enter** or **A/D** — start from the main menu
 - **Escape** — pause or resume
 
-There is no jump or standalone attack. A fast collision with a turret while attached to a marked dot destroys it; other turret contact damages the slime. Damage causes a brief knockback, red flash, shake, hit message, sound, and slime squash without restarting the room or restoring destroyed turrets.
+The game includes a main menu, control guide, pause menu, three-heart damage UI with a brief hit reaction, turret sentries, and five side-view platform rooms. Turrets are destroyed only when the slime rams them at speed while attached to a marked dot.
 
-The main menu lists controls and toggles sound effects. Noir-jazz music shifts to a faster chase loop when a sentry has an unobstructed line of sight; platforms block both sight and shots. The pause menu includes resume, restart, sound, and return-to-menu options.
-
-The music is generated locally at runtime, so the project needs no external audio packages or downloads.
+Noir jazz and chase music are generated at runtime. Chase music starts when a turret has a clear line of sight to the slime; platforms block sight and shots. The project uses Unity's built-in 2D physics and legacy input backend without external input packages.
