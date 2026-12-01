@@ -41,10 +41,10 @@ public class Projectile : MonoBehaviour
         if (spent)
             return;
 
-        if (hitSlime && game != null)
-            game.PlayerHit();
-
         spent = true;
+        if (hitSlime && game != null)
+            game.PlayerHit(transform.position);
+
         Destroy(gameObject);
     }
 }

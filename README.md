@@ -1,10 +1,19 @@
-# Slime Swing Games
+# Slime Swing
 
-Two Unity arena prototypes built around a slime, grappling tendrils, and sentry turrets.
+One fixed-screen, five-arena Unity game. The slime cannot jump. Swing between platforms with a glowing tendril, then destroy every turret in each room.
 
-## Projects
+Open **SlimeSwingArena/** in Unity Hub with Unity **6000.6.0f1**, then press Play in the default scene.
 
-- **SlimeSwingArena** — fixed-screen, five-arena version. It starts directly in play; destroy every turret to advance.
-- **SlimeSwingJankBuild** — a separate, intentionally rough version with occasional control, rope, and turret-aim glitches. It remains playable.
+## Controls
 
-Open either project folder in Unity Hub with Unity `6000.6.0f1`, then press Play in the default scene. The optional Unity starter welcome preview and scene-template assets are omitted from this repository; the gameplay does not use them. Console-only passcode fields are blank in the repository copies.
+- **A / D** or **Left / Right** — move along platforms
+- **Aim at a glowing knot and hold Left Mouse** — grapple and swing
+- **Release Left Mouse** — detach
+- **E** or **Right Mouse** — nearby tendril strike
+- **Escape** — pause or resume
+
+A turret can be destroyed by a tendril strike, a fast grapple ram, or rising contact from below. Turret and bullet collisions are handled by 2D trigger contacts. Damage spends one heart and causes a brief knockback, red flash, shake, hit message, sound, and slime squash without restarting the room or restoring destroyed turrets.
+
+The main menu lists controls and toggles sound effects. Noir-jazz music shifts to a faster chase loop when a sentry has an unobstructed line of sight; platforms block both sight and shots. The pause menu includes resume, restart, sound, and return-to-menu options.
+
+The music is generated locally at runtime, so the project needs no external audio packages or downloads.
