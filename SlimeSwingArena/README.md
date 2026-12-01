@@ -1,16 +1,16 @@
 # Slime Swing
 
-A fixed-screen, five-arena slime combat game for Unity. The slime cannot jump. Swing from the glowing tendril knots, then destroy every sentry in each room.
+A five-room, side-view platform combat game for Unity. The slime cannot jump and must swing between the marked tendril dots to cross each arena.
 
 ## Controls
 
-- **A / D** or **Left / Right** — move along the platforms
-- **Click a glowing knot** — latch the tendril and swing
-- **Release Left Mouse** — detach
-- **E** or **Right Mouse** — strike the nearest turret in range
+- **A / D** or **Left / Right** — move and pump your swing
+- **Hold Space** — swing to the nearest marked dot
+- **Aim at a marked dot and hold Left Mouse** — swing to that dot
+- **Release Space or Left Mouse** — detach
 - **Escape** — pause or resume
 
-Touch a turret from below while rising, swing into it at speed, or strike it nearby with the tendril. Each turret is removed once and the room counter advances reliably.
+There is no jump or standalone attack. A fast collision with a turret while attached to a marked dot destroys it; other turret contact damages the slime.
 
 ## Feedback and audio
 
