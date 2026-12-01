@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class SlimeController : MonoBehaviour
 {
@@ -142,9 +143,11 @@ public class SlimeController : MonoBehaviour
         }
 
         movementInput = Vector2.zero;
-        if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow))
+        Keyboard keyboard = Keyboard.current;
+        Mouse mouse = Mouse.current;
+        if (keyboard != null && (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed))
             movementInput.x -= 1f;
-        if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow))
+        if (keyboard != null && (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed))
             movementInput.x += 1f;
         movementInput = Vector2.ClampMagnitude(movementInput, 1f);
 
@@ -153,12 +156,12 @@ public class SlimeController : MonoBehaviour
         else if (movementInput.x > 0.1f)
             facingDirection = Vector2.right;
 
-        if (Input.GetMouseButtonDown(0))
+        if (mouse != null && mouse.leftButton.wasPressedThisFrame)
             TryLatchToAimedKnot();
-        if (Input.GetMouseButtonUp(0))
+        if (mouse != null && mouse.leftButton.wasReleasedThisFrame)
             Detach();
 
-        if (Input.GetKeyDown(KeyCode.E) || Input.GetMouseButtonDown(1))
+        if ((keyboard != null && keyboard.eKey.wasPressedThisFrame) || (mouse != null && mouse.rightButton.wasPressedThisFrame))
             TryTendrilStrike();
 
         UpdateTendrilVisual();
@@ -310,10 +313,12 @@ public class SlimeController : MonoBehaviour
     private void TryLatchToAimedKnot()
     {
         Camera camera = Camera.main;
-        if (camera == null || body == null)
+        Mouse mouse = Mouse.current;
+        if (camera == null || body == null || mouse == null)
             return;
 
-        Vector3 mouseWorld3 = camera.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y, -camera.transform.position.z));
+        Vector2 mousePosition = mouse.position.ReadValue();
+        Vector3 mouseWorld3 = camera.ScreenToWorldPoint(new Vector3(mousePosition.x, mousePosition.y, -camera.transform.position.z));
         Vector2 mouseWorld = mouseWorld3;
         GrappleAnchor[] anchors = FindObjectsByType<GrappleAnchor>();
         GrappleAnchor best = null;
