@@ -8,7 +8,6 @@ public class SlimeController : MonoBehaviour
     private const float SwingPump = 18f;
     private const float GrappleReach = 13.5f;
     private const float CursorSnap = 1.75f;
-    private const float TendrilStrikeRange = 3.25f;
     private const float SwingRamSpeed = 3.2f;
 
     private GameBootstrap game;
@@ -19,7 +18,6 @@ public class SlimeController : MonoBehaviour
     private Vector2 movementInput;
     private Vector2 previousFixedVelocity;
     private Vector2 facingDirection = Vector2.right;
-    private Vector2 attackTargetPosition;
     private bool controllable;
     private SpriteRenderer slimeRenderer;
     private Transform slimeVisual;
@@ -28,8 +26,6 @@ public class SlimeController : MonoBehaviour
     private float hurtFlashTimer;
     private float damageAnimationTimer;
     private Vector2 damageDirection = Vector2.right;
-    private float attackCooldownTimer;
-    private float attackLineTimer;
 
     public bool IsInvulnerable { get { return invulnerableTimer > 0f; } }
 
@@ -129,11 +125,6 @@ public class SlimeController : MonoBehaviour
             hurtFlashTimer = Mathf.Max(0f, hurtFlashTimer - Time.deltaTime);
         if (damageAnimationTimer > 0f)
             damageAnimationTimer = Mathf.Max(0f, damageAnimationTimer - Time.deltaTime);
-        if (attackCooldownTimer > 0f)
-            attackCooldownTimer = Mathf.Max(0f, attackCooldownTimer - Time.deltaTime);
-        if (attackLineTimer > 0f)
-            attackLineTimer = Mathf.Max(0f, attackLineTimer - Time.deltaTime);
-
         if (!controllable || game == null || !game.IsPlaying)
         {
             movementInput = Vector2.zero;
@@ -161,8 +152,11 @@ public class SlimeController : MonoBehaviour
         if (mouse != null && mouse.leftButton.wasReleasedThisFrame)
             Detach();
 
-        if ((keyboard != null && keyboard.eKey.wasPressedThisFrame) || (mouse != null && mouse.rightButton.wasPressedThisFrame))
-            TryTendrilStrike();
+        if (keyboard != null && keyboard.spaceKey.wasPressedThisFrame)
+            TryLatchToNearestKnot();
+        if ((keyboard != null && keyboard.spaceKey.wasReleasedThisFrame) ||
+            (mouse != null && mouse.leftButton.wasReleasedThisFrame))
+            Detach();
 
         UpdateTendrilVisual();
         UpdateSlimeVisual();
@@ -240,13 +234,10 @@ public class SlimeController : MonoBehaviour
         if (turret == null || !turret.IsAlive || game == null || !game.IsPlaying)
             return;
 
-        bool touchedFromBelow = body != null &&
-            body.position.y < turret.transform.position.y - 0.12f &&
-            (latchedAnchor != null || previousFixedVelocity.y > 0.35f || body.linearVelocity.y > 0.35f);
         bool fastGrappleRam = latchedAnchor != null &&
             Mathf.Max(previousFixedVelocity.magnitude, body != null ? body.linearVelocity.magnitude : 0f) >= SwingRamSpeed;
 
-        if (touchedFromBelow || fastGrappleRam)
+        if (fastGrappleRam)
             DestroyTurretWithRam(turret);
         else
             game.PlayerHit(turret.transform.position);
@@ -263,51 +254,6 @@ public class SlimeController : MonoBehaviour
         Detach();
         turret.DestroyFromImpact();
         body.linearVelocity = away.normalized * 4.2f;
-    }
-
-    private void TryTendrilStrike()
-    {
-        if (attackCooldownTimer > 0f)
-            return;
-
-        TurretEnemy[] turrets = FindObjectsByType<TurretEnemy>();
-        TurretEnemy closest = null;
-        float closestDistance = TendrilStrikeRange;
-        TurretEnemy fallback = null;
-        float fallbackDistance = TendrilStrikeRange;
-
-        for (int i = 0; i < turrets.Length; i++)
-        {
-            TurretEnemy candidate = turrets[i];
-            if (candidate == null || !candidate.IsAlive)
-                continue;
-
-            Vector2 delta = (Vector2)candidate.transform.position - body.position;
-            float distance = delta.magnitude;
-            if (distance >= fallbackDistance)
-                continue;
-
-            fallback = candidate;
-            fallbackDistance = distance;
-
-            float inFront = Vector2.Dot(delta.normalized, facingDirection);
-            if (inFront >= -0.2f && distance < closestDistance)
-            {
-                closest = candidate;
-                closestDistance = distance;
-            }
-        }
-
-        if (closest == null)
-            closest = fallback;
-        if (closest == null)
-            return;
-
-        attackCooldownTimer = 0.42f;
-        attackTargetPosition = closest.transform.position;
-        attackLineTimer = 0.13f;
-        game.PlaySoundEffect(GameBootstrap.SoundCue.Grapple);
-        closest.DestroyFromImpact();
     }
 
     private void TryLatchToAimedKnot()
@@ -344,10 +290,42 @@ public class SlimeController : MonoBehaviour
         if (best == null)
             return;
 
-        latchedAnchor = best;
+        LatchToKnot(best);
+    }
+
+    private void TryLatchToNearestKnot()
+    {
+        if (body == null || tendrilJoint == null || tendrilJoint.enabled)
+            return;
+
+        GrappleAnchor[] anchors = FindObjectsByType<GrappleAnchor>();
+        GrappleAnchor best = null;
+        float closestDistance = GrappleReach;
+        for (int i = 0; i < anchors.Length; i++)
+        {
+            if (anchors[i] == null)
+                continue;
+
+            float distance = Vector2.Distance(body.position, anchors[i].transform.position);
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                best = anchors[i];
+            }
+        }
+
+        LatchToKnot(best);
+    }
+
+    private void LatchToKnot(GrappleAnchor anchor)
+    {
+        if (anchor == null || tendrilJoint == null || tendrilJoint.enabled)
+            return;
+
+        latchedAnchor = anchor;
         tendrilJoint.connectedBody = null;
-        tendrilJoint.connectedAnchor = best.transform.position;
-        tendrilJoint.distance = Mathf.Max(2f, Vector2.Distance(body.position, best.transform.position) * 0.88f);
+        tendrilJoint.connectedAnchor = anchor.transform.position;
+        tendrilJoint.distance = Mathf.Max(2f, Vector2.Distance(body.position, anchor.transform.position) * 0.88f);
         tendrilJoint.enabled = true;
         game.PlaySoundEffect(GameBootstrap.SoundCue.Grapple);
     }
@@ -363,14 +341,6 @@ public class SlimeController : MonoBehaviour
             tendrilLine.endColor = new Color(0.28f, 0.78f, 0.42f);
             tendrilLine.SetPosition(0, latchedAnchor.transform.position);
             tendrilLine.SetPosition(1, transform.position + Vector3.up * 0.15f);
-            tendrilLine.enabled = true;
-        }
-        else if (attackLineTimer > 0f)
-        {
-            tendrilLine.startColor = new Color(1f, 0.83f, 0.34f);
-            tendrilLine.endColor = new Color(1f, 0.43f, 0.22f);
-            tendrilLine.SetPosition(0, transform.position + Vector3.up * 0.15f);
-            tendrilLine.SetPosition(1, attackTargetPosition);
             tendrilLine.enabled = true;
         }
         else

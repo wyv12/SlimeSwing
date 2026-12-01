@@ -938,11 +938,12 @@ public class GameBootstrap : MonoBehaviour
         DrawPanel(controls);
         GUI.Label(new Rect(controls.x + 18f * scale, controls.y + 12f * scale, controls.width - 36f * scale, 32f * scale),
             "CONTROLS", TextStyle(18f * scale, new Color(0.74f, 1f, 0.58f), TextAnchor.MiddleLeft, FontStyle.Bold));
-        string controlText = @"A / D or arrows  —  move along the platforms
-Aim at a glowing knot and hold LEFT MOUSE  —  grapple
-Release LEFT MOUSE  —  let go and swing
-E or RIGHT MOUSE  —  close-range tendril strike
-No jump button: use the tendril to reach ledges
+        string controlText = @"A / D or arrows  —  move and pump your swing
+Hold SPACE  —  swing to the nearest marked dot
+Aim at a marked dot and hold LEFT MOUSE  —  swing
+Release SPACE or LEFT MOUSE  —  let go
+There is no jump. Build speed by swinging.
+Hit a turret at speed while attached to destroy it.
 ESC  —  pause / resume
 
 Clear a room by destroying every turret.
@@ -975,7 +976,7 @@ Noir jazz shifts to chase music when a sentry has a clear view.";
         GUI.Label(new Rect(panel.x + 157f * scale, panel.y + 56f * scale, panel.width - 171f * scale, 22f * scale),
             "SCORE  " + score.ToString("0000"), TextStyle(13f * scale, Color.white, TextAnchor.MiddleLeft, FontStyle.Bold));
         GUI.Label(new Rect(panel.x + 14f, panel.y + 86f * scale, panel.width - 28f, 28f * scale),
-            "A/D move  •  LMB grapple  •  E/RMB strike  •  ESC pause",
+            "A/D move  •  SPACE swing  •  LMB aim  •  ESC pause",
             TextStyle(10f * scale, new Color(0.69f, 0.83f, 0.78f), TextAnchor.MiddleLeft, FontStyle.Normal));
 
         GUI.Label(new Rect(Screen.width - 330f * scale, 20f, 310f * scale, 26f * scale),
@@ -1025,8 +1026,8 @@ Noir jazz shifts to chase music when a sentry has a clear view.";
         GUI.Label(new Rect(panel.x + 20f, panel.y + 26f * scale, panel.width - 40f, 54f * scale),
             "PAUSED", TextStyle(38f * scale, new Color(0.74f, 1f, 0.58f), TextAnchor.MiddleCenter, FontStyle.Bold));
         GUI.Label(new Rect(panel.x + 26f, panel.y + 84f * scale, panel.width - 52f, 52f * scale),
-            @"A/D move   •   hold LMB to swing
-E or RMB strikes nearby sentries",
+            @"A/D move   •   hold SPACE or LMB to swing
+Ram a turret at speed while attached to destroy it",
             TextStyle(14f * scale, new Color(0.76f, 0.9f, 0.85f), TextAnchor.MiddleCenter, FontStyle.Normal));
 
         if (DrawButton(new Rect(panel.x + 74f * scale, panel.y + 155f * scale, panel.width - 148f * scale, 46f * scale), "RESUME", scale, new Color(0.69f, 1f, 0.49f)))
