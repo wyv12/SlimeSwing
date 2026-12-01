@@ -121,6 +121,14 @@ public class GameBootstrap : MonoBehaviour
     private void Update()
     {
         Keyboard keyboard = Keyboard.current;
+        if (state == GameState.MainMenu && keyboard != null &&
+            (keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame ||
+             keyboard.aKey.isPressed || keyboard.dKey.isPressed ||
+             keyboard.leftArrowKey.isPressed || keyboard.rightArrowKey.isPressed))
+        {
+            StartGame();
+        }
+
         if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
         {
             if (state == GameState.Playing)
@@ -919,8 +927,11 @@ public class GameBootstrap : MonoBehaviour
         float buttonWidth = panel.width * 0.34f;
         if (DrawButton(new Rect(leftX, panel.y + 176f * scale, buttonWidth, 54f * scale), "START RUN", scale, new Color(0.69f, 1f, 0.49f)))
             StartGame();
+        GUI.Label(new Rect(leftX, panel.y + 230f * scale, buttonWidth, 24f * scale),
+            "CLICK START OR PRESS ENTER / A / D",
+            TextStyle(10f * scale, new Color(0.72f, 0.84f, 0.78f), TextAnchor.MiddleCenter, FontStyle.Normal));
 
-        if (DrawButton(new Rect(leftX, panel.y + 244f * scale, buttonWidth, 44f * scale), soundEnabled ? "SOUND EFFECTS: ON" : "SOUND EFFECTS: OFF", scale, new Color(0.55f, 0.76f, 0.66f)))
+        if (DrawButton(new Rect(leftX, panel.y + 264f * scale, buttonWidth, 44f * scale), soundEnabled ? "SOUND EFFECTS: ON" : "SOUND EFFECTS: OFF", scale, new Color(0.55f, 0.76f, 0.66f)))
             ToggleSound();
 
         Rect controls = new Rect(panel.x + panel.width * 0.47f, panel.y + 152f * scale, panel.width * 0.47f, panel.height - 190f * scale);
