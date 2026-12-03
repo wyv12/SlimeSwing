@@ -875,8 +875,10 @@ public class GameBootstrap : MonoBehaviour
         GUIStyle button = new GUIStyle(GUI.skin.button);
         button.fontSize = Mathf.RoundToInt(18f * scale);
         button.fontStyle = FontStyle.Bold;
-        button.normal.textColor = new Color(0.04f, 0.12f, 0.1f);
-        button.hover.textColor = Color.black;
+        button.normal.textColor = Color.white;
+        button.hover.textColor = Color.white;
+        button.active.textColor = Color.white;
+        button.focused.textColor = Color.white;
         button.wordWrap = true;
         return button;
     }
@@ -917,9 +919,9 @@ public class GameBootstrap : MonoBehaviour
         DrawPanel(panel);
 
         GUI.Label(new Rect(panel.x + 30f * scale, panel.y + 28f * scale, panel.width - 60f * scale, 70f * scale),
-            "SLIME SWING", TextStyle(42f * scale, new Color(0.74f, 1f, 0.58f), TextAnchor.MiddleCenter, FontStyle.Bold));
+            "SLIME SWING", TextStyle(42f * scale, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold));
         GUI.Label(new Rect(panel.x + 45f * scale, panel.y + 94f * scale, panel.width - 90f * scale, 36f * scale),
-            "A tiny slime. A room full of loud sentries.", TextStyle(17f * scale, new Color(0.76f, 0.9f, 0.85f), TextAnchor.MiddleCenter, FontStyle.Normal));
+            "A tiny slime. A room full of loud sentries.", TextStyle(17f * scale, Color.white, TextAnchor.MiddleCenter, FontStyle.Normal));
 
         float leftX = panel.x + 58f * scale;
         float buttonWidth = panel.width * 0.34f;
@@ -927,7 +929,7 @@ public class GameBootstrap : MonoBehaviour
             StartGame();
         GUI.Label(new Rect(leftX, panel.y + 230f * scale, buttonWidth, 24f * scale),
             "CLICK START OR PRESS ENTER / A / D",
-            TextStyle(10f * scale, new Color(0.72f, 0.84f, 0.78f), TextAnchor.MiddleCenter, FontStyle.Normal));
+            TextStyle(10f * scale, Color.white, TextAnchor.MiddleCenter, FontStyle.Normal));
 
         if (DrawButton(new Rect(leftX, panel.y + 264f * scale, buttonWidth, 44f * scale), soundEnabled ? "SOUND EFFECTS: ON" : "SOUND EFFECTS: OFF", scale, new Color(0.55f, 0.76f, 0.66f)))
             ToggleSound();
@@ -935,7 +937,7 @@ public class GameBootstrap : MonoBehaviour
         Rect controls = new Rect(panel.x + panel.width * 0.47f, panel.y + 152f * scale, panel.width * 0.47f, panel.height - 190f * scale);
         DrawPanel(controls);
         GUI.Label(new Rect(controls.x + 18f * scale, controls.y + 12f * scale, controls.width - 36f * scale, 32f * scale),
-            "CONTROLS", TextStyle(18f * scale, new Color(0.74f, 1f, 0.58f), TextAnchor.MiddleLeft, FontStyle.Bold));
+            "CONTROLS", TextStyle(18f * scale, Color.white, TextAnchor.MiddleLeft, FontStyle.Bold));
         string controlText = @"A / D or arrows  —  move and pump your swing
 Hold SPACE  —  swing to the nearest marked dot
 Aim at a marked dot and hold LEFT MOUSE  —  swing
@@ -947,7 +949,7 @@ ESC  —  pause / resume
 Clear a room by destroying every turret.
 Noir jazz shifts to chase music when a sentry has a clear view.";
         GUI.Label(new Rect(controls.x + 18f * scale, controls.y + 50f * scale, controls.width - 36f * scale, controls.height - 58f * scale),
-            controlText, TextStyle(14f * scale, new Color(0.83f, 0.91f, 0.87f), TextAnchor.UpperLeft, FontStyle.Normal));
+            controlText, TextStyle(14f * scale, Color.white, TextAnchor.UpperLeft, FontStyle.Normal));
     }
 
     private void DrawHud(float scale)
@@ -1005,12 +1007,12 @@ Noir jazz shifts to chase music when a sentry has a clear view.";
         string subheading = transitioningToVictory ? "THE GOO KEEPS ON ROLLING" :
             transitionLoadedNext ? currentLevel.title : "THE NEXT PLATFORM PIT IS READY";
 
-        GUI.color = new Color(0.74f, 1f, 0.58f, fade);
+        GUI.color = new Color(1f, 1f, 1f, fade);
         GUI.Label(new Rect(0f, Screen.height * 0.42f, Screen.width, 62f * scale), heading,
-            TextStyle(34f * scale, new Color(0.74f, 1f, 0.58f), TextAnchor.MiddleCenter, FontStyle.Bold));
-        GUI.color = new Color(0.76f, 0.9f, 0.85f, fade);
+            TextStyle(34f * scale, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold));
+        GUI.color = new Color(1f, 1f, 1f, fade);
         GUI.Label(new Rect(0f, Screen.height * 0.5f, Screen.width, 34f * scale), subheading,
-            TextStyle(16f * scale, new Color(0.76f, 0.9f, 0.85f), TextAnchor.MiddleCenter, FontStyle.Normal));
+            TextStyle(16f * scale, Color.white, TextAnchor.MiddleCenter, FontStyle.Normal));
         GUI.color = Color.white;
     }
 
@@ -1022,11 +1024,11 @@ Noir jazz shifts to chase music when a sentry has a clear view.";
         Rect panel = new Rect((Screen.width - width) * 0.5f, (Screen.height - height) * 0.5f, width, height);
         DrawPanel(panel);
         GUI.Label(new Rect(panel.x + 20f, panel.y + 26f * scale, panel.width - 40f, 54f * scale),
-            "PAUSED", TextStyle(38f * scale, new Color(0.74f, 1f, 0.58f), TextAnchor.MiddleCenter, FontStyle.Bold));
+            "PAUSED", TextStyle(38f * scale, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold));
         GUI.Label(new Rect(panel.x + 26f, panel.y + 84f * scale, panel.width - 52f, 52f * scale),
             @"A/D move   •   hold SPACE or LMB to swing
 Ram a turret at speed while attached to destroy it",
-            TextStyle(14f * scale, new Color(0.76f, 0.9f, 0.85f), TextAnchor.MiddleCenter, FontStyle.Normal));
+            TextStyle(14f * scale, Color.white, TextAnchor.MiddleCenter, FontStyle.Normal));
 
         if (DrawButton(new Rect(panel.x + 74f * scale, panel.y + 155f * scale, panel.width - 148f * scale, 46f * scale), "RESUME", scale, new Color(0.69f, 1f, 0.49f)))
             SetState(GameState.Playing);
@@ -1047,14 +1049,13 @@ Ram a turret at speed while attached to destroy it",
         DrawPanel(panel);
 
         string heading = won ? "FIVE ROOMS CLEARED!" : "SPLAT!";
-        Color tint = won ? new Color(0.74f, 1f, 0.58f) : new Color(1f, 0.59f, 0.39f);
         GUI.Label(new Rect(panel.x + 20f, panel.y + 30f * scale, panel.width - 40f, 58f * scale),
-            heading, TextStyle(31f * scale, tint, TextAnchor.MiddleCenter, FontStyle.Bold));
+            heading, TextStyle(31f * scale, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold));
         GUI.Label(new Rect(panel.x + 25f, panel.y + 100f * scale, panel.width - 50f, 34f * scale),
             "FINAL SCORE  " + score.ToString("0000"), TextStyle(20f * scale, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold));
         GUI.Label(new Rect(panel.x + 25f, panel.y + 140f * scale, panel.width - 50f, 34f * scale),
             won ? "That was one impressive bit of slime." : "The sentries got you this round.",
-            TextStyle(15f * scale, new Color(0.76f, 0.9f, 0.85f), TextAnchor.MiddleCenter, FontStyle.Normal));
+            TextStyle(15f * scale, Color.white, TextAnchor.MiddleCenter, FontStyle.Normal));
 
         if (DrawButton(new Rect(panel.x + 90f * scale, panel.y + 205f * scale, panel.width - 180f * scale, 46f * scale), "PLAY AGAIN", scale, new Color(0.69f, 1f, 0.49f)))
             StartGame();
