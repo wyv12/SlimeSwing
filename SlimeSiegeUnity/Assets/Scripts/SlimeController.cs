@@ -8,6 +8,11 @@ public class SlimeController : MonoBehaviour
     private const float GrappleReach = 13.5f;
     private const float CursorSnap = 1.75f;
     private const float SwingRamSpeed = 3.2f;
+    private const float MaxMoveSpeed = 15f;
+    private const float MinArenaX = -11.1f;
+    private const float MaxArenaX = 11.1f;
+    private const float MinArenaY = -4.78f;
+    private const float MaxArenaY = 6.1f;
 
     private GameBootstrap game;
     private Rigidbody2D body;
@@ -16,6 +21,8 @@ public class SlimeController : MonoBehaviour
     private GrappleAnchor latchedAnchor;
     private Vector2 movementInput;
     private Vector2 previousFixedVelocity;
+    private readonly RaycastHit2D[] sweepHits = new RaycastHit2D[8];
+    private ContactFilter2D solidContactFilter;
     private Vector2 facingDirection = Vector2.right;
     private bool controllable;
     private SpriteRenderer slimeRenderer;
@@ -32,6 +39,11 @@ public class SlimeController : MonoBehaviour
     {
         game = owner;
         body = rigidbody;
+        if (body != null)
+            body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+        solidContactFilter = new ContactFilter2D();
+        solidContactFilter.useTriggers = false;
+        solidContactFilter.SetLayerMask(Physics2D.DefaultRaycastLayers);
         slimeVisual = transform.Find("Slime body");
         slimeRenderer = slimeVisual != null ? slimeVisual.GetComponent<SpriteRenderer>() : null;
         if (slimeRenderer != null)
@@ -170,12 +182,71 @@ public class SlimeController : MonoBehaviour
             if (movementInput.sqrMagnitude > 0.01f)
                 body.AddForce(movementInput * SwingPump, ForceMode2D.Force);
             CheckSwingImpact();
-            return;
+        }
+        else
+        {
+            Vector2 velocity = body.linearVelocity;
+            velocity.x = Mathf.MoveTowards(velocity.x, movementInput.x * WalkSpeed, GroundAcceleration * Time.fixedDeltaTime);
+            body.linearVelocity = velocity;
         }
 
+        KeepMotionInsideSolids();
+        KeepPlayerInsideArena();
+    }
+
+    private void KeepMotionInsideSolids()
+    {
         Vector2 velocity = body.linearVelocity;
-        velocity.x = Mathf.MoveTowards(velocity.x, movementInput.x * WalkSpeed, GroundAcceleration * Time.fixedDeltaTime);
-        body.linearVelocity = velocity;
+        float speed = velocity.magnitude;
+        if (speed > MaxMoveSpeed)
+        {
+            velocity = velocity * (MaxMoveSpeed / speed);
+            body.linearVelocity = velocity;
+            speed = MaxMoveSpeed;
+        }
+
+        if (speed < 0.15f)
+            return;
+
+        float castDistance = speed * Time.fixedDeltaTime + 0.025f;
+        int hitCount = body.Cast(velocity.normalized, solidContactFilter, sweepHits, castDistance);
+        float nearestDistance = float.PositiveInfinity;
+        Vector2 nearestNormal = Vector2.zero;
+        for (int i = 0; i < hitCount; i++)
+        {
+            RaycastHit2D hit = sweepHits[i];
+            if (hit.collider == null || hit.distance >= nearestDistance)
+                continue;
+
+            nearestDistance = hit.distance;
+            nearestNormal = hit.normal;
+        }
+
+        if (nearestDistance <= castDistance)
+        {
+            float intoSolid = Vector2.Dot(velocity, nearestNormal);
+            if (intoSolid < 0f)
+                body.linearVelocity = velocity - nearestNormal * intoSolid;
+        }
+    }
+
+    private void KeepPlayerInsideArena()
+    {
+        Vector2 position = body.position;
+        Vector2 clamped = new Vector2(
+            Mathf.Clamp(position.x, MinArenaX, MaxArenaX),
+            Mathf.Clamp(position.y, MinArenaY, MaxArenaY));
+
+        Vector2 velocity = body.linearVelocity;
+        if (position.x <= MinArenaX && velocity.x < 0f || position.x >= MaxArenaX && velocity.x > 0f)
+            velocity.x = 0f;
+        if (position.y <= MinArenaY && velocity.y < 0f || position.y >= MaxArenaY && velocity.y > 0f)
+            velocity.y = 0f;
+
+        if (clamped != position)
+            body.position = clamped;
+        if (velocity != body.linearVelocity)
+            body.linearVelocity = velocity;
     }
 
     private void CheckSwingImpact()
