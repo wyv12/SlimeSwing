@@ -548,9 +548,6 @@ public class GameBootstrap : MonoBehaviour
         spawnPosition = new Vector2(-10.1f, -4.5f);
         turretsRemaining = currentLevel.turrets.Length;
         CreateLevelArt();
-        Rigidbody2D levelBody = levelRoot.gameObject.AddComponent<Rigidbody2D>();
-        levelBody.bodyType = RigidbodyType2D.Static;
-        levelBody.simulated = true;
         FitCameraToArena();
     }
 
@@ -565,9 +562,8 @@ public class GameBootstrap : MonoBehaviour
         }
 
         CreatePlatform(new Vector2(0f, -5.65f), new Vector2(24f, 0.9f), "Ground");
-        CreatePlatform(new Vector2(-11.8f, 0f), new Vector2(0.45f, 14.6f), "Left boundary");
-        CreatePlatform(new Vector2(11.8f, 0f), new Vector2(0.45f, 14.6f), "Right boundary");
-        CreatePlatform(new Vector2(0f, 6.8f), new Vector2(24f, 0.45f), "Ceiling boundary");
+        CreatePlatform(new Vector2(-11.8f, 0f), new Vector2(0.45f, 14f), "Left boundary");
+        CreatePlatform(new Vector2(11.8f, 0f), new Vector2(0.45f, 14f), "Right boundary");
 
         for (int i = 0; i < currentLevel.platforms.Length; i++)
             CreatePlatform(currentLevel.platforms[i].center, currentLevel.platforms[i].size, "Platform " + (i + 1));
@@ -581,13 +577,8 @@ public class GameBootstrap : MonoBehaviour
     private void CreatePlatform(Vector2 center, Vector2 size, string platformName)
     {
         GameArt.RectObject(platformName + " shadow", levelRoot, center + new Vector2(0.1f, -0.12f), size, new Color(0.025f, 0.05f, 0.055f), 0);
-        GameArt.RectObject(platformName, levelRoot, center, size, new Color(0.25f, 0.34f, 0.34f), 1);
-
-        GameObject collisionShape = new GameObject(platformName + " collision");
-        collisionShape.transform.SetParent(levelRoot, false);
-        collisionShape.transform.localPosition = center;
-        BoxCollider2D solid = collisionShape.AddComponent<BoxCollider2D>();
-        solid.size = size;
+        GameObject platform = GameArt.RectObject(platformName, levelRoot, center, size, new Color(0.25f, 0.34f, 0.34f), 1);
+        platform.AddComponent<BoxCollider2D>();
 
         if (size.x > size.y)
         {
@@ -888,10 +879,6 @@ public class GameBootstrap : MonoBehaviour
         button.hover.textColor = Color.white;
         button.active.textColor = Color.white;
         button.focused.textColor = Color.white;
-        button.onNormal.textColor = Color.white;
-        button.onHover.textColor = Color.white;
-        button.onActive.textColor = Color.white;
-        button.onFocused.textColor = Color.white;
         button.wordWrap = true;
         return button;
     }
@@ -915,16 +902,9 @@ public class GameBootstrap : MonoBehaviour
 
     private bool DrawButton(Rect rect, string label, float scale, Color tint)
     {
-        Color previousBackground = GUI.backgroundColor;
-        Color previousContent = GUI.contentColor;
-        Color previousGuiColor = GUI.color;
         GUI.backgroundColor = tint;
-        GUI.contentColor = Color.white;
-        GUI.color = Color.white;
         bool pressed = GUI.Button(rect, label, MakeButton(scale));
-        GUI.backgroundColor = previousBackground;
-        GUI.contentColor = previousContent;
-        GUI.color = previousGuiColor;
+        GUI.backgroundColor = Color.white;
         if (pressed)
             PlaySoundEffect(SoundCue.Menu);
         return pressed;
