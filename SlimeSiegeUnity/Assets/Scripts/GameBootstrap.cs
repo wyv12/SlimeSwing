@@ -506,32 +506,32 @@ public class GameBootstrap : MonoBehaviour
     {
         if (index == 0)
             return new LevelSpec("THE GOO YARD",
-                new[] { new PlatformSpec(-5.8f, -2.6f, 4.8f, 0.5f), new PlatformSpec(1f, -0.6f, 4.6f, 0.5f), new PlatformSpec(7f, -2.35f, 4.2f, 0.5f) },
-                new[] { new Vector2(-8f, 1.4f), new Vector2(-4f, 1.7f), new Vector2(0f, 3.7f), new Vector2(4f, 2.2f), new Vector2(8f, 1.5f) },
-                new[] { new Vector2(-8.3f, -4.65f), new Vector2(-5.8f, -1.89f), new Vector2(1f, 0.11f), new Vector2(7f, -1.64f) });
+                new[] { new PlatformSpec(-7f, -2.9f, 3.8f, 0.5f), new PlatformSpec(-2.3f, -0.5f, 4f, 0.5f), new PlatformSpec(3.5f, -2.35f, 3.8f, 0.5f), new PlatformSpec(8f, 0.6f, 3.6f, 0.5f) },
+                new[] { new Vector2(-9f, 1.1f), new Vector2(-5f, 2.2f), new Vector2(-1f, 3.8f), new Vector2(3f, 1.9f), new Vector2(7f, 3f), new Vector2(10f, 3.8f) },
+                new[] { new Vector2(-7f, -2.19f), new Vector2(-2.3f, 0.21f), new Vector2(3.5f, -1.64f), new Vector2(8f, 1.31f) });
 
         if (index == 1)
             return new LevelSpec("SPLIT SHIFT",
-                new[] { new PlatformSpec(-7f, -1.2f, 4f, 0.5f), new PlatformSpec(0f, -3.1f, 4.2f, 0.5f), new PlatformSpec(7f, -1.1f, 4f, 0.5f), new PlatformSpec(-1f, 2.1f, 4.5f, 0.5f) },
-                new[] { new Vector2(-9f, 2.6f), new Vector2(-6f, 2.5f), new Vector2(-1f, 4.3f), new Vector2(4f, 2.8f), new Vector2(8f, 2.6f) },
-                new[] { new Vector2(-8.4f, -4.65f), new Vector2(-7f, -0.49f), new Vector2(0f, -2.39f), new Vector2(7f, -0.39f), new Vector2(-1f, 2.91f) });
+                new[] { new PlatformSpec(-8.2f, -1.4f, 3.4f, 0.5f), new PlatformSpec(-4.6f, 1.2f, 3.3f, 0.5f), new PlatformSpec(-0.4f, -2.8f, 4.2f, 0.5f), new PlatformSpec(4.3f, -0.7f, 3.8f, 0.5f), new PlatformSpec(8.5f, 1.8f, 3f, 0.5f) },
+                new[] { new Vector2(-10f, 2.6f), new Vector2(-6.5f, 3.5f), new Vector2(-2f, 4.5f), new Vector2(2f, 2.8f), new Vector2(6f, 4.6f), new Vector2(10f, 4f) },
+                new[] { new Vector2(-8.2f, -0.69f), new Vector2(-4.6f, 1.91f), new Vector2(-0.4f, -2.09f), new Vector2(4.3f, 0.01f), new Vector2(8.5f, 2.51f) });
 
         if (index == 2)
             return new LevelSpec("TANGLE TOWER",
-                new[] { new PlatformSpec(-7f, -3f, 4.2f, 0.5f), new PlatformSpec(-2f, -1f, 3.8f, 0.5f), new PlatformSpec(4f, -3f, 4.2f, 0.5f), new PlatformSpec(6f, 1.4f, 3.6f, 0.5f) },
-                new[] { new Vector2(-10f, 1f), new Vector2(-5f, 1.5f), new Vector2(-1f, 3.5f), new Vector2(4f, 3.8f), new Vector2(9f, 3.4f), new Vector2(1f, -0.2f) },
-                new[] { new Vector2(-10f, -4.65f), new Vector2(-7f, -2.19f), new Vector2(-2f, -0.19f), new Vector2(4f, -2.19f), new Vector2(6f, 2.21f) });
+                new[] { new PlatformSpec(-8.4f, -2.4f, 3f, 0.5f), new PlatformSpec(-4.5f, 0f, 3.8f, 0.5f), new PlatformSpec(-0.1f, -2.8f, 3.6f, 0.5f), new PlatformSpec(4.1f, 0.8f, 3.8f, 0.5f), new PlatformSpec(8.3f, 3f, 3f, 0.5f) },
+                new[] { new Vector2(-10f, 1.5f), new Vector2(-6.2f, 3.2f), new Vector2(-2f, 4.7f), new Vector2(2f, 4.1f), new Vector2(6.2f, 4.8f), new Vector2(10f, 1.8f) },
+                new[] { new Vector2(-8.4f, -1.69f), new Vector2(-4.5f, 0.71f), new Vector2(-0.1f, -2.09f), new Vector2(4.1f, 1.51f), new Vector2(8.3f, 3.71f) });
 
         if (index == 3)
             return new LevelSpec("SENTRY SKYWAY",
-                new[] { new PlatformSpec(-8f, -1.6f, 3.6f, 0.5f), new PlatformSpec(-2.5f, 1.4f, 4f, 0.5f), new PlatformSpec(3.3f, -2.1f, 4.3f, 0.5f), new PlatformSpec(8f, 1.6f, 3.6f, 0.5f), new PlatformSpec(-3f, -3.8f, 3.6f, 0.5f) },
-                new[] { new Vector2(-10f, 2.4f), new Vector2(-5f, 3.5f), new Vector2(0f, 4.4f), new Vector2(5f, 3.6f), new Vector2(9.5f, 4f), new Vector2(1f, -3f) },
-                new[] { new Vector2(-10f, -4.65f), new Vector2(-8f, -0.74f), new Vector2(-2.5f, 2.11f), new Vector2(3.3f, -1.24f), new Vector2(8f, 2.31f), new Vector2(-3f, -2.94f) });
+                new[] { new PlatformSpec(-8.1f, -1.8f, 3.2f, 0.5f), new PlatformSpec(-4.6f, 0.9f, 3.7f, 0.5f), new PlatformSpec(-0.5f, -2.7f, 3.8f, 0.5f), new PlatformSpec(3.6f, 0.1f, 3.8f, 0.5f), new PlatformSpec(7.9f, -2.2f, 3.4f, 0.5f), new PlatformSpec(1f, 3f, 4f, 0.5f) },
+                new[] { new Vector2(-10f, 2.8f), new Vector2(-6f, 4.5f), new Vector2(-2f, 4.7f), new Vector2(2f, 5.1f), new Vector2(6f, 4.4f), new Vector2(10f, 3.5f), new Vector2(-1f, -0.5f) },
+                new[] { new Vector2(-8.1f, -1.09f), new Vector2(-4.6f, 1.61f), new Vector2(-0.5f, -1.99f), new Vector2(3.6f, 0.81f), new Vector2(7.9f, -1.49f), new Vector2(1f, 3.71f) });
 
         return new LevelSpec("THE LAST LATCH",
-            new[] { new PlatformSpec(-8f, -2.9f, 3.2f, 0.5f), new PlatformSpec(-4f, 0f, 3.5f, 0.5f), new PlatformSpec(0f, -2.4f, 4.4f, 0.5f), new PlatformSpec(5f, 0.8f, 3.5f, 0.5f), new PlatformSpec(8.7f, -2.8f, 3.2f, 0.5f) },
-            new[] { new Vector2(-10f, 2.4f), new Vector2(-6f, 3.6f), new Vector2(-2f, 4.2f), new Vector2(2f, 3.7f), new Vector2(7f, 3.9f), new Vector2(10f, 1.7f) },
-            new[] { new Vector2(-10f, -4.65f), new Vector2(-8f, -2.09f), new Vector2(-4f, 0.81f), new Vector2(0f, -1.59f), new Vector2(5f, 1.61f), new Vector2(8.7f, -1.99f) });
+            new[] { new PlatformSpec(-8.4f, -2.5f, 3.2f, 0.5f), new PlatformSpec(-5.2f, 0.4f, 3.5f, 0.5f), new PlatformSpec(-1.5f, -1.9f, 3.8f, 0.5f), new PlatformSpec(2.4f, 1.3f, 3.5f, 0.5f), new PlatformSpec(6.3f, -1.5f, 3.8f, 0.5f), new PlatformSpec(9f, 2.8f, 3f, 0.5f) },
+            new[] { new Vector2(-10f, 2.2f), new Vector2(-7f, 4.4f), new Vector2(-3.3f, 3.7f), new Vector2(0.5f, 4.8f), new Vector2(4.5f, 4.3f), new Vector2(8f, 4.8f), new Vector2(10.5f, 1.1f) },
+            new[] { new Vector2(-8.4f, -1.79f), new Vector2(-5.2f, 1.11f), new Vector2(-1.5f, -1.19f), new Vector2(2.4f, 2.01f), new Vector2(6.3f, -0.79f), new Vector2(9f, 3.51f) });
     }
 
     private void LoadLevel(int index)
