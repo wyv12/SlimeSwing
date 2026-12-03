@@ -72,7 +72,6 @@ public class GameBootstrap : MonoBehaviour
     private int completedLevel;
     private bool transitionLoadedNext;
     private bool transitioningToVictory;
-    private bool soundEnabled = true;
     private float damageFlashTimer;
     private float damageMessageTimer;
     private float cameraShakeTimer;
@@ -212,7 +211,7 @@ public class GameBootstrap : MonoBehaviour
 
     public void PlaySoundEffect(SoundCue cue)
     {
-        if (!soundEnabled || soundSource == null)
+        if (soundSource == null)
             return;
 
         AudioClip clip;
@@ -221,13 +220,6 @@ public class GameBootstrap : MonoBehaviour
             float volume = cue == SoundCue.TurretShot ? 0.35f : 1f;
             soundSource.PlayOneShot(clip, volume);
         }
-    }
-
-    private void ToggleSound()
-    {
-        soundEnabled = !soundEnabled;
-        if (soundEnabled)
-            PlaySoundEffect(SoundCue.Menu);
     }
 
     private void CreateMusic()
@@ -931,9 +923,6 @@ public class GameBootstrap : MonoBehaviour
             "CLICK START OR PRESS ENTER / A / D",
             TextStyle(10f * scale, Color.white, TextAnchor.MiddleCenter, FontStyle.Normal));
 
-        if (DrawButton(new Rect(leftX, panel.y + 264f * scale, buttonWidth, 44f * scale), soundEnabled ? "SOUND EFFECTS: ON" : "SOUND EFFECTS: OFF", scale, new Color(0.55f, 0.76f, 0.66f)))
-            ToggleSound();
-
         Rect controls = new Rect(panel.x + panel.width * 0.47f, panel.y + 152f * scale, panel.width * 0.47f, panel.height - 190f * scale);
         DrawPanel(controls);
         GUI.Label(new Rect(controls.x + 18f * scale, controls.y + 12f * scale, controls.width - 36f * scale, 32f * scale),
@@ -1020,7 +1009,7 @@ Noir jazz shifts to chase music when a sentry has a clear view.";
     {
         DrawBackdrop(0.78f);
         float width = 430f * scale;
-        float height = 420f * scale;
+        float height = 370f * scale;
         Rect panel = new Rect((Screen.width - width) * 0.5f, (Screen.height - height) * 0.5f, width, height);
         DrawPanel(panel);
         GUI.Label(new Rect(panel.x + 20f, panel.y + 26f * scale, panel.width - 40f, 54f * scale),
@@ -1034,9 +1023,7 @@ Ram a turret at speed while attached to destroy it",
             SetState(GameState.Playing);
         if (DrawButton(new Rect(panel.x + 74f * scale, panel.y + 211f * scale, panel.width - 148f * scale, 42f * scale), "RESTART RUN", scale, new Color(0.55f, 0.76f, 0.66f)))
             StartGame();
-        if (DrawButton(new Rect(panel.x + 74f * scale, panel.y + 263f * scale, panel.width - 148f * scale, 42f * scale), soundEnabled ? "SOUND EFFECTS: ON" : "SOUND EFFECTS: OFF", scale, new Color(0.45f, 0.64f, 0.58f)))
-            ToggleSound();
-        if (DrawButton(new Rect(panel.x + 74f * scale, panel.y + 315f * scale, panel.width - 148f * scale, 42f * scale), "MAIN MENU", scale, new Color(0.42f, 0.56f, 0.53f)))
+        if (DrawButton(new Rect(panel.x + 74f * scale, panel.y + 263f * scale, panel.width - 148f * scale, 42f * scale), "MAIN MENU", scale, new Color(0.42f, 0.56f, 0.53f)))
             ReturnToMainMenu();
     }
 
