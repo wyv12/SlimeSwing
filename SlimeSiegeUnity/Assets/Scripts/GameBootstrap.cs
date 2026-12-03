@@ -8,7 +8,7 @@ public class GameBootstrap : MonoBehaviour
     public enum SoundCue { Menu, Grapple, Hurt, TurretShot, TurretDestroyed }
 
     private const float LevelTransitionDuration = 1.6f;
-    private const int LevelCount = 5;
+    private const int LevelCount = 10;
     private const int MaxLives = 3;
     private const float MusicCrossfadeDuration = 1.15f;
 
@@ -62,6 +62,7 @@ public class GameBootstrap : MonoBehaviour
     private float chaseReleaseTimer;
     private bool chaseMusicActive;
     private bool musicPaused;
+    private System.Random layoutRandom = new System.Random();
 
     private int levelIndex;
     private int lives = MaxLives;
@@ -504,34 +505,118 @@ public class GameBootstrap : MonoBehaviour
 
     private LevelSpec MakeLevel(int index)
     {
-        if (index == 0)
-            return new LevelSpec("THE GOO YARD",
-                new[] { new PlatformSpec(-7f, -2.9f, 3.8f, 0.5f), new PlatformSpec(-2.3f, -0.5f, 4f, 0.5f), new PlatformSpec(3.5f, -2.35f, 3.8f, 0.5f), new PlatformSpec(8f, 0.6f, 3.6f, 0.5f) },
-                new[] { new Vector2(-9f, 1.1f), new Vector2(-5f, 2.2f), new Vector2(-1f, 3.8f), new Vector2(3f, 1.9f), new Vector2(7f, 3f), new Vector2(10f, 3.8f) },
-                new[] { new Vector2(-7f, -2.19f), new Vector2(-2.3f, 0.21f), new Vector2(3.5f, -1.64f), new Vector2(8f, 1.31f) });
+        PlatformSpec[] platforms = GenerateRandomPlatforms(index);
+        Vector2[] turrets = GenerateRandomTurrets(index, platforms);
+        Vector2[] anchors = GenerateRandomAnchors(index, platforms, turrets);
+        return new LevelSpec("SECTOR " + (index + 1), platforms, anchors, turrets);
+    }
 
-        if (index == 1)
-            return new LevelSpec("SPLIT SHIFT",
-                new[] { new PlatformSpec(-8.2f, -1.4f, 3.4f, 0.5f), new PlatformSpec(-4.6f, 1.2f, 3.3f, 0.5f), new PlatformSpec(-0.4f, -2.8f, 4.2f, 0.5f), new PlatformSpec(4.3f, -0.7f, 3.8f, 0.5f), new PlatformSpec(8.5f, 1.8f, 3f, 0.5f) },
-                new[] { new Vector2(-10f, 2.6f), new Vector2(-6.5f, 3.5f), new Vector2(-2f, 4.5f), new Vector2(2f, 2.8f), new Vector2(6f, 4.6f), new Vector2(10f, 4f) },
-                new[] { new Vector2(-8.2f, -0.69f), new Vector2(-4.6f, 1.91f), new Vector2(-0.4f, -2.09f), new Vector2(4.3f, 0.01f), new Vector2(8.5f, 2.51f) });
+    private PlatformSpec[] GenerateRandomPlatforms(int index)
+    {
+        int platformCount = Mathf.Min(7, 4 + index / 3 + layoutRandom.Next(0, 2));
+        float[] heightBands = { -3.15f, -1.5f, 0.15f, 1.8f, 3.45f };
+        int firstBand = layoutRandom.Next(0, heightBands.Length);
+        int bandStep = layoutRandom.Next(1, heightBands.Length);
+        PlatformSpec[] platforms = new PlatformSpec[platformCount];
 
-        if (index == 2)
-            return new LevelSpec("TANGLE TOWER",
-                new[] { new PlatformSpec(-8.4f, -2.4f, 3f, 0.5f), new PlatformSpec(-4.5f, 0f, 3.8f, 0.5f), new PlatformSpec(-0.1f, -2.8f, 3.6f, 0.5f), new PlatformSpec(4.1f, 0.8f, 3.8f, 0.5f), new PlatformSpec(8.3f, 3f, 3f, 0.5f) },
-                new[] { new Vector2(-10f, 1.5f), new Vector2(-6.2f, 3.2f), new Vector2(-2f, 4.7f), new Vector2(2f, 4.1f), new Vector2(6.2f, 4.8f), new Vector2(10f, 1.8f) },
-                new[] { new Vector2(-8.4f, -1.69f), new Vector2(-4.5f, 0.71f), new Vector2(-0.1f, -2.09f), new Vector2(4.1f, 1.51f), new Vector2(8.3f, 3.71f) });
+        for (int i = 0; i < platformCount; i++)
+        {
+            float width = RandomRange(2.8f, 4.1f);
+            float lane = Mathf.Lerp(-8.1f, 8.1f, i / (float)(platformCount - 1));
+            float x = Mathf.Clamp(lane + RandomRange(-0.55f, 0.55f), -10.2f + width * 0.5f, 10.2f - width * 0.5f);
+            int band = (firstBand + i * bandStep) % heightBands.Length;
+            float y = heightBands[band] + RandomRange(-0.05f, 0.05f);
+            platforms[i] = new PlatformSpec(x, y, width, 0.5f);
+        }
 
-        if (index == 3)
-            return new LevelSpec("SENTRY SKYWAY",
-                new[] { new PlatformSpec(-8.1f, -1.8f, 3.2f, 0.5f), new PlatformSpec(-4.6f, 0.9f, 3.7f, 0.5f), new PlatformSpec(-0.5f, -2.7f, 3.8f, 0.5f), new PlatformSpec(3.6f, 0.1f, 3.8f, 0.5f), new PlatformSpec(7.9f, -2.2f, 3.4f, 0.5f), new PlatformSpec(1f, 3f, 4f, 0.5f) },
-                new[] { new Vector2(-10f, 2.8f), new Vector2(-6f, 4.5f), new Vector2(-2f, 4.7f), new Vector2(2f, 5.1f), new Vector2(6f, 4.4f), new Vector2(10f, 3.5f), new Vector2(-1f, -0.5f) },
-                new[] { new Vector2(-8.1f, -1.09f), new Vector2(-4.6f, 1.61f), new Vector2(-0.5f, -1.99f), new Vector2(3.6f, 0.81f), new Vector2(7.9f, -1.49f), new Vector2(1f, 3.71f) });
+        return platforms;
+    }
 
-        return new LevelSpec("THE LAST LATCH",
-            new[] { new PlatformSpec(-8.4f, -2.5f, 3.2f, 0.5f), new PlatformSpec(-5.2f, 0.4f, 3.5f, 0.5f), new PlatformSpec(-1.5f, -1.9f, 3.8f, 0.5f), new PlatformSpec(2.4f, 1.3f, 3.5f, 0.5f), new PlatformSpec(6.3f, -1.5f, 3.8f, 0.5f), new PlatformSpec(9f, 2.8f, 3f, 0.5f) },
-            new[] { new Vector2(-10f, 2.2f), new Vector2(-7f, 4.4f), new Vector2(-3.3f, 3.7f), new Vector2(0.5f, 4.8f), new Vector2(4.5f, 4.3f), new Vector2(8f, 4.8f), new Vector2(10.5f, 1.1f) },
-            new[] { new Vector2(-8.4f, -1.79f), new Vector2(-5.2f, 1.11f), new Vector2(-1.5f, -1.19f), new Vector2(2.4f, 2.01f), new Vector2(6.3f, -0.79f), new Vector2(9f, 3.51f) });
+    private Vector2[] GenerateRandomTurrets(int index, PlatformSpec[] platforms)
+    {
+        int turretCount = Mathf.Min(platforms.Length, 3 + index / 2);
+        List<int> platformOrder = new List<int>(platforms.Length);
+        for (int i = 0; i < platforms.Length; i++)
+            platformOrder.Add(i);
+
+        for (int i = 0; i < turretCount; i++)
+        {
+            int swapIndex = layoutRandom.Next(i, platformOrder.Count);
+            int value = platformOrder[i];
+            platformOrder[i] = platformOrder[swapIndex];
+            platformOrder[swapIndex] = value;
+        }
+
+        Vector2[] turrets = new Vector2[turretCount];
+        for (int i = 0; i < turretCount; i++)
+        {
+            PlatformSpec platform = platforms[platformOrder[i]];
+            float horizontalRoom = Mathf.Max(0.15f, platform.size.x * 0.5f - 0.7f);
+            float x = platform.center.x + RandomRange(-horizontalRoom, horizontalRoom);
+            float y = platform.center.y + platform.size.y * 0.5f + 0.46f;
+            turrets[i] = new Vector2(x, y);
+        }
+
+        return turrets;
+    }
+
+    private Vector2[] GenerateRandomAnchors(int index, PlatformSpec[] platforms, Vector2[] turrets)
+    {
+        int anchorCount = 5 + index / 3;
+        List<Vector2> anchors = new List<Vector2>(anchorCount);
+
+        for (int i = 0; i < anchorCount; i++)
+        {
+            bool placed = false;
+            for (int attempt = 0; attempt < 80 && !placed; attempt++)
+            {
+                Vector2 candidate = new Vector2(RandomRange(-10.2f, 10.2f), RandomRange(0.8f, 5.8f));
+                if (!IsAnchorPositionClear(candidate, anchors, platforms, turrets))
+                    continue;
+
+                anchors.Add(candidate);
+                placed = true;
+            }
+
+            if (!placed)
+            {
+                float x = Mathf.Lerp(-9.5f, 9.5f, (i + 0.5f) / anchorCount);
+                anchors.Add(new Vector2(x, 5.8f));
+            }
+        }
+
+        return anchors.ToArray();
+    }
+
+    private bool IsAnchorPositionClear(Vector2 candidate, List<Vector2> anchors, PlatformSpec[] platforms, Vector2[] turrets)
+    {
+        for (int i = 0; i < anchors.Count; i++)
+        {
+            if (Vector2.Distance(candidate, anchors[i]) < 1.6f)
+                return false;
+        }
+
+        for (int i = 0; i < turrets.Length; i++)
+        {
+            if (Vector2.Distance(candidate, turrets[i]) < 1.2f)
+                return false;
+        }
+
+        for (int i = 0; i < platforms.Length; i++)
+        {
+            PlatformSpec platform = platforms[i];
+            bool closeX = Mathf.Abs(candidate.x - platform.center.x) < platform.size.x * 0.5f + 0.45f;
+            bool closeY = Mathf.Abs(candidate.y - platform.center.y) < platform.size.y * 0.5f + 0.45f;
+            if (closeX && closeY)
+                return false;
+        }
+
+        return true;
+    }
+
+    private float RandomRange(float min, float max)
+    {
+        return min + (float)layoutRandom.NextDouble() * (max - min);
     }
 
     private void LoadLevel(int index)
@@ -1002,7 +1087,7 @@ Clear a room by destroying every turret.
         GUI.color = new Color(0.008f, 0.02f, 0.024f, 0.96f * fade);
         GUI.DrawTexture(new Rect(0f, 0f, Screen.width, Screen.height), Texture2D.whiteTexture);
 
-        string heading = transitioningToVictory ? "ALL FIVE ROOMS CLEARED" :
+        string heading = transitioningToVictory ? "ALL TEN ROOMS CLEARED" :
             transitionLoadedNext ? "ROOM " + CurrentLevel : "ROOM " + completedLevel + " CLEARED";
         string subheading = transitioningToVictory ? "THE GOO KEEPS ON ROLLING" :
             transitionLoadedNext ? currentLevel.title : "THE NEXT PLATFORM PIT IS READY";
@@ -1048,7 +1133,7 @@ Ram a turret at speed while attached to destroy it",
         Rect panel = new Rect((Screen.width - width) * 0.5f, (Screen.height - height) * 0.5f, width, height);
         DrawPanel(panel);
 
-        string heading = won ? "FIVE ROOMS CLEARED!" : "SPLAT!";
+        string heading = won ? "TEN ROOMS CLEARED!" : "SPLAT!";
         GUI.Label(new Rect(panel.x + 20f, panel.y + 30f * scale, panel.width - 40f, 58f * scale),
             heading, TextStyle(31f * scale, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold));
         GUI.Label(new Rect(panel.x + 25f, panel.y + 100f * scale, panel.width - 50f, 34f * scale),
