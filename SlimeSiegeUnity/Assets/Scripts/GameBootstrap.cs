@@ -63,6 +63,8 @@ public class GameBootstrap : MonoBehaviour
     private bool chaseMusicActive;
     private bool musicPaused;
     private System.Random layoutRandom = new System.Random();
+    private LevelSpec[] runLevels;
+    private int runNumber;
 
     private int levelIndex;
     private int lives = MaxLives;
@@ -619,6 +621,17 @@ public class GameBootstrap : MonoBehaviour
         return min + (float)layoutRandom.NextDouble() * (max - min);
     }
 
+    private void GenerateRunLevels()
+    {
+        runNumber++;
+        int seed = unchecked(System.Environment.TickCount ^ System.Guid.NewGuid().GetHashCode() ^ (runNumber * 7919));
+        layoutRandom = new System.Random(seed);
+        runLevels = new LevelSpec[LevelCount];
+
+        for (int i = 0; i < runLevels.Length; i++)
+            runLevels[i] = MakeLevel(i);
+    }
+
     private void LoadLevel(int index)
     {
         if (levelRoot != null)
@@ -628,7 +641,9 @@ public class GameBootstrap : MonoBehaviour
         }
 
         levelIndex = Mathf.Clamp(index, 0, LevelCount - 1);
-        currentLevel = MakeLevel(levelIndex);
+        currentLevel = runLevels != null && levelIndex < runLevels.Length && runLevels[levelIndex] != null
+            ? runLevels[levelIndex]
+            : MakeLevel(levelIndex);
         levelRoot = new GameObject("Arena " + (levelIndex + 1) + " - " + currentLevel.title).transform;
         spawnPosition = new Vector2(-10.1f, -4.5f);
         turretsRemaining = currentLevel.turrets.Length;
@@ -750,6 +765,7 @@ public class GameBootstrap : MonoBehaviour
         transitionTimer = 0f;
         transitionLoadedNext = false;
         transitioningToVictory = false;
+        GenerateRunLevels();
 
         if (player != null)
             Destroy(player.gameObject);

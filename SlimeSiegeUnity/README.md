@@ -1,6 +1,6 @@
 # Slime Siege
 
-A native Unity 2D platform combat game. The slime cannot jump. Clear ten cumulative rooms by swinging from marked tendril dots and ramming turrets at speed while attached. Platform, grapple-point, and turret layouts are randomized for each room, with more turrets appearing deeper into the run.
+A native Unity 2D platform combat game. The slime cannot jump. Clear ten cumulative rooms by swinging from marked tendril dots and ramming turrets at speed while attached. All ten platform, grapple-point, and turret layouts are randomized when a run starts and stay fixed for that run, with more turrets appearing deeper into the run.
 
 ## Controls
 
